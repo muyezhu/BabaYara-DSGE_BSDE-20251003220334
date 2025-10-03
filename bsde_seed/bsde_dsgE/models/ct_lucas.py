@@ -1,22 +1,18 @@
-# 15 LoC scalar-Lucas placeholder
-class CTLucas:
-    """
-    A placeholder for the continuous-time Lucas model.
-    Scalar version.
-    """
-    def __init__(self, params=None):
-        self.params = params if params is not None else self.default_params()
-        print("CTLucas model initialized with parameters.")
+"""
+Minimal *scalar* Lucas-tree model.
 
-    def default_params(self):
-        """
-        Returns default parameters for the model.
-        """
-        return {"alpha": 0.3, "beta": 0.99}
+Provides drift, diffusion, generator, terminal — but they only return
+zeros for now.  Enough for the first unit-test and to give Codex a
+template to expand.
+"""
 
-    def __str__(self):
-        return f"CTLucasModel (alpha={self.params['alpha']}, beta={self.params['beta']})"
+from __future__ import annotations
+import jax.numpy as jnp
 
-if __name__ == '__main__':
-    model_instance = CTLucas()
-    print(model_instance)
+
+def scalar_lucas():
+    drift = lambda x: jnp.zeros_like(x)
+    diff  = lambda x: jnp.zeros_like(x)
+    generator = lambda x, y, z: jnp.zeros_like(x)
+    terminal  = lambda x: jnp.zeros_like(x)
+    return drift, diff, generator, terminal

@@ -1,2 +1,2 @@
-# PEP 420 namespace package
-# This file can be empty.
+# namespace stub — needed for editable installs
+__all__: list[str] = []

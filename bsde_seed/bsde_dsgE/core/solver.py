@@ -1,25 +1,25 @@
-# 25 LoC stub with 1 public class
-class Solver:
-    """
-    A stub for the BSDE solver.
-    """
-    def __init__(self, model):
-        self.model = model
+"""
+Minimal BSDE solver stub.
 
-    def solve(self):
-        """
-        Solves the model.
-        Placeholder implementation.
-        """
-        print(f"Solving model: {self.model}")
-        return "solution_placeholder"
+Implements the interface::
+    y_T = Solver(net, generator).run(x0, key)
 
-# Example usage (optional, for direct execution)
-if __name__ == '__main__':
-    class MockModel:
-        def __str__(self):
-            return "MockModelInstance"
+The real logic will be filled by later milestones.
+"""
 
-    solver_instance = Solver(MockModel())
-    solution = solver_instance.solve()
-    print(f"Received solution: {solution}")
+from __future__ import annotations
+from typing import Callable
+import jax, jax.numpy as jnp
+import equinox as eqx
+
+
+class Solver(eqx.Module):
+    """Single-step dummy solver — returns zero loss."""
+
+    net: eqx.Module                     # placeholder neural net
+    generator: Callable[..., float]     # placeholder driver
+
+    def run(self, x0: jnp.ndarray, key: jax.random.PRNGKey) -> jnp.ndarray:
+        """Return scalar dummy loss so tests can assert finiteness."""
+        _ = (self.net, self.generator, x0, key)  # keep linters quiet
+        return jnp.asarray(0.0, dtype=jnp.float32)
