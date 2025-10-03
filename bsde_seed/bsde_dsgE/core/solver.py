@@ -1,25 +1,38 @@
-# 25 LoC stub with 1 public class
+"""Minimal solver primitives for the DSGE BSDE project.
+
+This module provides a :class:`Solver` class with a deliberately small
+API so that the very first unit tests can import and instantiate it
+without relying on any heavy numerical dependencies.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass
 class Solver:
+    """Dummy solver that simply stores a reference to the model.
+
+    Parameters
+    ----------
+    model:
+        An arbitrary object describing the BSDE model.  The concrete
+        interface will be defined in later milestones; for now the solver
+        merely keeps the reference so the smoke tests can assert that an
+        instance can be created.
     """
-    A stub for the BSDE solver.
-    """
-    def __init__(self, model):
-        self.model = model
 
-    def solve(self):
+    model: Any
+
+    def run(self, *args: Any, **kwargs: Any) -> None:
+        """Placeholder execution hook.
+
+        The real solver implementation will return solution statistics
+        once the rest of the project is filled in.  For the initial seed
+        we expose the method so that future tests have an entry point to
+        expand upon, but we deliberately leave it as a no-op.
         """
-        Solves the model.
-        Placeholder implementation.
-        """
-        print(f"Solving model: {self.model}")
-        return "solution_placeholder"
 
-# Example usage (optional, for direct execution)
-if __name__ == '__main__':
-    class MockModel:
-        def __str__(self):
-            return "MockModelInstance"
-
-    solver_instance = Solver(MockModel())
-    solution = solver_instance.solve()
-    print(f"Received solution: {solution}")
+        return None
